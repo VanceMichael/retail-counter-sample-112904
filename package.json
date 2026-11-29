@@ -2,11 +2,20 @@
   "name": "retail-counter-sample",
   "private": true,
   "version": "0.1.0",
+  "description": "门店封样交接、实验室回报和商品实物去向的处置服务",
+  "type": "module",
   "engines": {
     "node": "22.23.4"
   },
+  "bin": {
+    "counter-dispose": "bin/dispose.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
   "scripts": {
     "records": "node inspect.mjs",
-    "test": "node --test records.test.mjs"
+    "dispose": "node bin/dispose.mjs",
+    "test": "node --test records.test.mjs protocol.test.mjs disposition.test.mjs"
   }
 }
