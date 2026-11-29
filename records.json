@@ -1,0 +1,152 @@
+{
+  "lots": [
+    {
+      "id": "P1",
+      "factory": "mill-a",
+      "package": "外包装X"
+    },
+    {
+      "id": "P2",
+      "factory": "mill-a",
+      "package": "外包装X"
+    },
+    {
+      "id": "P3",
+      "factory": "mill-b",
+      "package": "外包装Y"
+    }
+  ],
+  "cases": [
+    {
+      "id": "C-A",
+      "shop": "shop-a",
+      "reported_lot": "P1",
+      "box": "BX1"
+    },
+    {
+      "id": "C-B",
+      "shop": "shop-b",
+      "reported_lot": "P2",
+      "box": "BX2"
+    }
+  ],
+  "samples": [
+    {
+      "id": "S1",
+      "case": "C-A",
+      "kind": "original",
+      "seal_rev": 1,
+      "handoff": "confirmed"
+    },
+    {
+      "id": "S2",
+      "case": "C-A",
+      "kind": "counter",
+      "seal_rev": 2,
+      "handoff": "unconfirmed"
+    },
+    {
+      "id": "S3",
+      "case": "C-A",
+      "kind": "retained",
+      "seal_rev": 1,
+      "handoff": "confirmed"
+    },
+    {
+      "id": "S4",
+      "case": "C-B",
+      "kind": "original",
+      "seal_rev": 1,
+      "handoff": "confirmed"
+    }
+  ],
+  "lab_reports": [
+    {
+      "id": "R-A",
+      "lab": "lab-a",
+      "sample": "S1",
+      "indicator": "x1",
+      "finding": "fail"
+    },
+    {
+      "id": "R-B",
+      "lab": "lab-b",
+      "sample": "S2",
+      "indicator": "x1",
+      "finding": "pass"
+    },
+    {
+      "id": "R-C",
+      "lab": "lab-b",
+      "sample": "S2",
+      "indicator": "x2",
+      "finding": null
+    },
+    {
+      "id": "R-D",
+      "lab": "lab-b",
+      "sample": "S3",
+      "indicator": "x1",
+      "finding": "pass"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "I-A",
+      "box": "BX1",
+      "lot": "P1",
+      "place": "shop-a",
+      "quantity": 12,
+      "state": "on_hand",
+      "buyer": null
+    },
+    {
+      "id": "I-B",
+      "box": "BX2",
+      "lot": "P1",
+      "place": "van-b",
+      "quantity": 5,
+      "state": "sent",
+      "buyer": null
+    },
+    {
+      "id": "I-C",
+      "box": "BX2",
+      "lot": "P2",
+      "place": "shop-b",
+      "quantity": 4,
+      "state": "on_hand",
+      "buyer": null
+    },
+    {
+      "id": "I-D",
+      "box": "BX2",
+      "lot": "P1",
+      "place": "shop-b",
+      "quantity": 1,
+      "state": "sold",
+      "buyer": "u9"
+    }
+  ],
+  "changes": [
+    {
+      "id": "CH1",
+      "action": "seal_review",
+      "sample": "S2",
+      "handoff": "confirmed"
+    },
+    {
+      "id": "CH2",
+      "action": "case_scope",
+      "case": "C-A",
+      "lot": "P2",
+      "box": "BX2"
+    },
+    {
+      "id": "CH3",
+      "action": "stock_received",
+      "inventory": "I-B",
+      "warehouse": "W1"
+    }
+  ]
+}
